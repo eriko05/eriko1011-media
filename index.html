@@ -153,6 +153,12 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:28px 16px}
 .note{margin:16px 0 0;background:#fffbe8;border:1px solid #f1dc8a;border-radius:10px;padding:10px 14px;font-size:.88rem;line-height:1.7}
 .note b{display:block;color:#8a6a00;margin-bottom:2px}
 .note[hidden]{display:none}
+.share{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
+.share a,.share button{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:.88rem;font-weight:700;padding:8px 16px;border-radius:999px;cursor:pointer;text-decoration:none}
+.share .x{background:#000;color:#fff;border:2px solid #000}
+.share .cp{background:#fff;color:var(--text);border:2px solid #ddd}
+.share .cp.done{border-color:var(--pink);color:var(--pink)}
+.share[hidden]{display:none}
 .close{position:absolute;top:14px;right:18px;background:#fff;border:0;width:40px;height:40px;border-radius:50%;font-size:1.4rem;cursor:pointer}
 /* スマホでは2列（最後に置いて上書き） */
 @media(max-width:640px){
@@ -206,6 +212,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:28px 16px}
     <div class="mbody">
       <span class="tag" id="m-cat"></span>
       <h2 id="m-title"></h2>
+      <div class="share" id="m-share"><a class="x" id="m-x" target="_blank" rel="noopener">𝕏 でシェア</a><button type="button" class="cp" id="m-copy">🔗 リンクをコピー</button></div>
       <div id="m-docs"></div>
       <p id="m-desc"></p>
       <div class="session-cta"><b>もっと深く、あなた自身の心を紐解きたい方へ</b>思い込みを見つけるヒントや、現実を変える考え方を、メルマガで無料でお届けしています。<br><a class="mm" href="https://7j7jp.hp.peraichi.com" target="_blank" rel="noopener">無料メルマガに登録する</a><span class="sub"><a href="session/">直接のご相談は、体験セッションへ</a></span></div>
@@ -525,13 +532,15 @@ const RANKING = [29, 30, 32, 31, 33];
       </article>`).join("") : `<p class="empty">該当する動画が見つかりませんでした。</p>`;
   }
 
+  // 動画ごとのリンク用の名前：YouTube/ドライブはそのID、それ以外はファイル名
+  const keyOf = it => { const p = parse(it.url); return p.id || String(p.src||"").split("/").pop(); };
   const modal = $("#modal"), player = $("#player");
   let lastFocus = null;
   function open(i){
     const it = ITEMS[i]; if(!it) return;
     const p = parse(it.url);
     player.className = "player";
-    if(p.kind==="youtube") player.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${p.id}?rel=0" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(it.title)}"></iframe>`;
+    if(p.kind==="youtube") player.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${p.id}?rel=0" allow="encrypted-media; picture-in-picture; fullscreen; clipboard-write" allowfullscreen title="${esc(it.title)}"></iframe>`;
     else if(p.kind==="drive") player.innerHTML = `<iframe src="https://drive.google.com/file/d/${p.id}/preview" allow="autoplay; fullscreen" allowfullscreen title="${esc(it.title)}"></iframe>`;
     else if(p.kind==="audio"){ player.className="player audio"; player.innerHTML = `<audio controls autoplay src="${esc(p.src)}"></audio>`; }
     else if(p.kind==="video") player.innerHTML = `<video controls autoplay playsinline src="${esc(p.src)}"></video>`;
@@ -544,6 +553,14 @@ const RANKING = [29, 30, 32, 31, 33];
     $("#m-docs").innerHTML = docs.map(d=>`<a class="doc-btn" href="${esc(d.url)}" target="_blank" rel="noopener">📄 ${esc(d.label)}</a>`).join("");
     $("#m-note").hidden = !it.note;
     $("#m-note-text").textContent = it.note || "";
+    // この動画を直接開けるリンク（例 …/#v=MtpCGvljZiA）
+    const link = it.url ? location.origin + location.pathname + "#v=" + keyOf(it) : "";
+    $("#m-share").hidden = !link;
+    $("#m-x").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(it.title) + "&url=" + encodeURIComponent(link);
+    $("#m-copy").dataset.link = link;
+    $("#m-copy").classList.remove("done");
+    $("#m-copy").textContent = "🔗 リンクをコピー";
+    if(link) history.replaceState(null, "", "#v=" + keyOf(it));
     lastFocus = document.activeElement;
     modal.classList.add("open");
     document.body.style.overflow = "hidden";
@@ -553,6 +570,7 @@ const RANKING = [29, 30, 32, 31, 33];
     modal.classList.remove("open");
     player.innerHTML = "";
     document.body.style.overflow = "";
+    if(location.hash) history.replaceState(null, "", location.pathname + location.search);
     lastFocus && lastFocus.focus();
   }
   document.addEventListener("click", e=>{
@@ -566,7 +584,24 @@ const RANKING = [29, 30, 32, 31, 33];
   $("#close").addEventListener("click", close);
   modal.addEventListener("click", e=>{ if(e.target===modal) close(); });
 
+  $("#m-copy").addEventListener("click", async e=>{
+    const b = e.currentTarget, link = b.dataset.link;
+    let ok = false;
+    try { await navigator.clipboard.writeText(link); ok = true; } catch(_){
+      const ta = document.createElement("textarea"); ta.value = link; ta.setAttribute("readonly","");
+      ta.style.cssText = "position:fixed;top:0;left:0;opacity:0"; document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, link.length);
+      try { ok = document.execCommand("copy"); } catch(_){}
+      ta.remove();
+    }
+    if(ok){ b.classList.add("done"); b.textContent = "✓ コピーしました"; }
+    else prompt("このリンクを長押ししてコピーしてください", link);
+  });
+
   renderHero(); renderGrid();
+  // リンク（#v=…）から来たときは、その動画を開く
+  const m = location.hash.match(/^#v=(.+)$/);
+  if(m){ const i = ITEMS.findIndex(it=>it.url && keyOf(it)===decodeURIComponent(m[1])); if(i>=0) open(i); }
 })();
 </script>
 </body>
