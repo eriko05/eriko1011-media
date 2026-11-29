@@ -546,8 +546,8 @@ const RANKING = [29, 30, 32, 31, 33];
     $("#m-docs").innerHTML = docs.map(d=>`<a class="doc-btn" href="${esc(d.url)}" target="_blank" rel="noopener">📄 ${esc(d.label)}</a>`).join("");
     $("#m-note").hidden = !it.note;
     $("#m-note-text").textContent = it.note || "";
-    // この動画を直接開けるリンク（例 …/#v=MtpCGvljZiA）
-    if(it.url) history.replaceState(null, "", "#v=" + keyOf(it));
+    // この動画を直接開けるリンク（例 …/?v=MtpCGvljZiA）。Xなどで「#」以降が消えるので ? を使う
+    if(it.url) history.replaceState(null, "", location.pathname + "?v=" + encodeURIComponent(keyOf(it)));
     lastFocus = document.activeElement;
     modal.classList.add("open");
     document.body.style.overflow = "hidden";
@@ -557,7 +557,7 @@ const RANKING = [29, 30, 32, 31, 33];
     modal.classList.remove("open");
     player.innerHTML = "";
     document.body.style.overflow = "";
-    if(location.hash) history.replaceState(null, "", location.pathname + location.search);
+    if(location.search || location.hash) history.replaceState(null, "", location.pathname);
     lastFocus && lastFocus.focus();
   }
   document.addEventListener("click", e=>{
@@ -572,9 +572,9 @@ const RANKING = [29, 30, 32, 31, 33];
   modal.addEventListener("click", e=>{ if(e.target===modal) close(); });
 
   renderHero(); renderGrid();
-  // リンク（#v=…）から来たときは、その動画を開く
-  const m = location.hash.match(/^#v=(.+)$/);
-  if(m){ const i = ITEMS.findIndex(it=>it.url && keyOf(it)===decodeURIComponent(m[1])); if(i>=0) open(i); }
+  // リンク（?v=… 、前の形の #v=… も）から来たときは、その動画を開く
+  const v = new URLSearchParams(location.search).get("v") || (location.hash.match(/^#v=(.+)$/)||[])[1];
+  if(v){ const i = ITEMS.findIndex(it=>it.url && keyOf(it)===decodeURIComponent(v)); if(i>=0) open(i); }
 })();
 </script>
 </body>
