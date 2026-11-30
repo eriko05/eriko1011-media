@@ -43,7 +43,7 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 /* hero */
 .hero{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;padding:28px 0 8px}
 .feat{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer}
-.feat .body{padding:16px 20px 20px}
+.feat .body{padding:30px 20px 20px}
 .feat h2{margin:6px 0 6px;font-size:1.35rem;line-height:1.5}
 .feat p{margin:0;color:var(--muted);font-size:.93rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .side h3,.sec-h{font-size:1.1rem;margin:0 0 12px;display:flex;align-items:center;gap:8px}
@@ -89,7 +89,9 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 .card:hover .thumb .play,.feat:hover .thumb .play,.rank li:hover .thumb .play,[data-i]:focus-visible .thumb .play{opacity:1;transform:scale(1)}
 @media(hover:none){.thumb .play{display:none}}
 /* 番号・NEW・カテゴリ色 */
-.marks{position:absolute;top:2.4cqw;right:2.4cqw;display:flex;gap:1.4cqw;z-index:2}
+.thumbwrap{position:relative;container-type:inline-size}
+/* レベルとNo.はサムネイルの下端にまたがって表示（画像の文字に重ならない） */
+.marks{position:absolute;top:calc(100% - 4px);right:2.4cqw;display:flex;gap:1.4cqw;z-index:3}
 .marks span{font-family:system-ui,sans-serif;font-weight:800;line-height:1;border-radius:99cqw;padding:1.4cqw 2.4cqw;font-size:max(3.6cqw,10px);box-shadow:0 .6cqw 1.6cqw rgba(0,0,0,.18)}
 .marks .ep{background:rgba(255,255,255,.95);color:#333}
 .marks .new{background:#ff3b30;color:#fff;letter-spacing:.06em}
@@ -144,7 +146,7 @@ section{padding:32px 0 8px}
 .card{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;transition:transform .15s,box-shadow .15s;display:flex;flex-direction:column}
 .card:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(0,0,0,.1)}
 .card:focus-visible,.feat:focus-visible,.rank li:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
-.card .body{padding:12px 14px 16px;display:flex;flex-direction:column;gap:6px}
+.card .body{padding:24px 14px 16px;display:flex;flex-direction:column;gap:6px}
 .card h4{margin:0;font-size:.98rem;line-height:1.5}
 .card p{margin:0;color:var(--muted);font-size:.85rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .empty{color:var(--muted);padding:24px 0}
@@ -188,7 +190,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:28px 16px}
 @media(max-width:640px){
   .grid{grid-template-columns:repeat(2,1fr);gap:12px}
   .card{border-radius:10px}
-  .card .body{padding:8px 10px 12px;gap:4px}
+  .card .body{padding:20px 10px 12px;gap:4px}
   .card h4{font-size:.84rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .card p{display:none}
   .card .tag{font-size:.68rem;padding:1px 8px}
@@ -234,10 +236,11 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:28px 16px}
   <div class="prof">
     <img src="images/profile.jpg" alt="長田絵里子のイラスト" loading="lazy">
     <div>
-      <b>長田絵里子</b><small>深層愛着メソッド カウンセラー</small>
+      <b>長田絵里子</b><small>幸せな結婚生活を叶える心理分析カウンセラー</small>
       <p>1988年10月生まれ。夫と娘の三人家族。</p>
       <p>卒業後はアパレル会社に勤務。会社員の傍ら、フラクタル心理学に出会い、カウンセリングをスタート（2018年〜）。</p>
       <p>現在は、【愛着の傷 × 深層意識 × チャイルド修復のハイブリッド修正法】である「深層愛着メソッド」で、カウンセリングを提供しています。</p>
+      <p><a href="profile/" style="font-weight:700">くわしいプロフィールはこちら →</a></p>
     </div>
   </div>
 </div></section>
@@ -529,11 +532,11 @@ const RANKING = [29, 30, 32, 31, 33];
     const label = it.url ? (it.duration || (audio ? "音声" : "動画")) : "準備中";
     const badge = `<span class="badge${audio?" audio":""}">${esc(label)}</span>`;
     const play = `<span class="play" aria-hidden="true"></span>`;
-    if(it.thumb) return `<div class="thumb"><img class="bg" src="${esc(it.thumb)}" alt="" loading="lazy">${marks(it)}${play}${it.url ? "" : badge}</div>`;
-    return `<div class="thumb" data-cat="${esc(it.category)}" aria-hidden="true">
+    if(it.thumb) return `<div class="thumbwrap"><div class="thumb"><img class="bg" src="${esc(it.thumb)}" alt="" loading="lazy">${play}${it.url ? "" : badge}</div>${marks(it)}</div>`;
+    return `<div class="thumbwrap"><div class="thumb" data-cat="${esc(it.category)}" aria-hidden="true">
       <span class="face"></span>
       <div class="copy">${it.kicker?`<span class="kicker">${esc(it.kicker)}</span>`:""}<p class="catch" style="--fs:${fs(it.catch || it.title)}cqw">${fmt(it.catch || it.title)}</p></div>
-      ${marks(it)}${play}${badge}</div>`;
+      ${play}${badge}</div>${marks(it)}</div>`;
   }
   const meta = it => `<div><span class="tag" data-cat="${esc(it.category)}">${esc(it.category)}</span><span class="type">${esc(it.type)}</span>${isNew(it)?'<span class="newtag">NEW</span>':""}${it.pdf?'<span class="has-doc">📄 資料あり</span>':""}</div>`;
 
