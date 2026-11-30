@@ -93,6 +93,11 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 .marks span{font-family:system-ui,sans-serif;font-weight:800;line-height:1;border-radius:99cqw;padding:1.4cqw 2.4cqw;font-size:max(3.6cqw,10px);box-shadow:0 .6cqw 1.6cqw rgba(0,0,0,.18)}
 .marks .ep{background:rgba(255,255,255,.95);color:#333}
 .marks .new{background:#ff3b30;color:#fff;letter-spacing:.06em}
+.marks .mlv{color:#fff;letter-spacing:.02em}
+.marks .mlv[data-lv="初級"]{background:#2e9e5b}
+.marks .mlv[data-lv="中級"]{background:#e08a00}
+.marks .mlv[data-lv="上級"]{background:#d23a6e}
+.newtag{display:inline-block;font-size:.68rem;font-weight:800;color:#fff;background:#ff3b30;padding:1px 8px;border-radius:999px;margin-left:6px;letter-spacing:.05em}
 .rank .marks{display:none}
 article[data-cat]{border-top:4px solid var(--cc,#e6337f)}
 [data-cat="恋愛"]{--cc:#e6337f;--cs:#fff1f6}
@@ -109,10 +114,27 @@ article[data-cat]{border-top:4px solid var(--cc,#e6337f)}
 .lv[data-lv="初級"]{color:#1f8a4c;border-color:#8fd3a9;background:#eefaf2}
 .lv[data-lv="中級"]{color:#b06a00;border-color:#f0c77a;background:#fff6e5}
 .lv[data-lv="上級"]{color:#b1265a;border-color:#ef9bb9;background:#fdeef3}
-.lvbar{max-width:1120px;margin:0 auto;padding:10px 16px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
-.lvbar button{font:inherit;font-size:.82rem;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer;color:var(--text)}
+.lvbar{max-width:1120px;margin:0 auto;padding:10px 16px 0;display:flex;gap:6px;align-items:center;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;font-size:.8rem;color:var(--muted);white-space:nowrap}
+.lvbar::-webkit-scrollbar{display:none}
+.lvhelp{margin-left:auto;flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;font-size:.9rem;color:var(--muted);text-decoration:none}
+.lvbar button{font:inherit;font-size:.78rem;flex:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;cursor:pointer;color:var(--text)}
 .lvbar button[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:700}
 .lvnote{width:100%;font-size:.76rem;color:var(--muted);line-height:1.5}
+.about{max-width:1120px;margin:40px auto 0;padding:0 16px}
+.about-box{background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:24px 22px}
+.about h3{margin:0 0 10px;font-size:1.15rem;display:flex;align-items:center;gap:8px}
+.about h3::before{content:"";width:4px;height:1.1em;background:var(--pink);border-radius:2px}
+.about p{margin:0 0 10px;font-size:.92rem;line-height:1.85}
+.about .lvlist{list-style:none;margin:6px 0 22px;padding:0;display:grid;gap:8px}
+.about .lvlist li{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;line-height:1.6}
+.about .lvlist .mlv{flex:none;color:#fff;font-weight:800;font-size:.78rem;padding:3px 10px;border-radius:999px;margin-top:2px}
+.about .lvlist .mlv[data-lv="初級"]{background:#2e9e5b}.about .lvlist .mlv[data-lv="中級"]{background:#e08a00}.about .lvlist .mlv[data-lv="上級"]{background:#d23a6e}
+.prof{display:flex;gap:18px;align-items:flex-start;border-top:1px solid var(--line);padding-top:20px;margin-top:6px}
+.prof img{width:96px;height:96px;border-radius:50%;object-fit:cover;flex:none}
+.prof b{display:block;font-size:1.05rem;margin-bottom:4px}
+.prof small{display:block;color:var(--pink);font-weight:700;font-size:.8rem;margin-bottom:6px}
+.prof p{font-size:.86rem;line-height:1.75;margin:0 0 6px}
+@media(max-width:640px){.prof{flex-direction:column;align-items:center;text-align:left}.prof img{width:110px;height:110px}}
 .tag{display:inline-block;font-size:.75rem;color:var(--pink);background:var(--pink-soft);padding:2px 10px;border-radius:999px;font-weight:700}
 .type{display:inline-block;font-size:.72rem;color:var(--muted);border:1px solid var(--line);padding:1px 8px;border-radius:999px;margin-left:6px}
 
@@ -188,8 +210,8 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:28px 16px}
 </header>
 
 <nav class="cats" aria-label="カテゴリ"><ul id="cats"></ul></nav>
-<div class="lvbar" id="lvbar">レベル：<button data-lv="すべて" aria-pressed="true">すべて</button><button data-lv="初級">🌱 初級</button><button data-lv="中級">🌿 中級</button><button data-lv="上級">🌳 上級</button>
-<span class="lvnote">🌱初級＝はじめての方向け　🌿中級＝心の仕組みを深く知りたい方　🌳上級＝専門用語（脳フェーズなど）も使う、修正に取り組んでいる方向け</span></div>
+<div class="lvbar" id="lvbar"><button data-lv="すべて" aria-pressed="true">すべて</button><button data-lv="初級">🌱 初級</button><button data-lv="中級">🌿 中級</button><button data-lv="上級">🌳 上級</button>
+<a class="lvhelp" href="#about" aria-label="レベルの目安">ⓘ</a></div>
 
 <main class="wrap">
   <div class="hero" id="hero"></div>
@@ -199,6 +221,27 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:28px 16px}
   </section>
 </main>
 
+<section class="about" id="about"><div class="about-box">
+  <h3>このサイトについて</h3>
+  <p>恋愛・夫婦関係・人間関係で、なぜか同じ悩みをくり返してしまう。<br>その背景にある「心の奥の仕組み（深層意識・愛着・インナーチャイルド）」を、動画と資料でわかりやすく学べるライブラリです。気になる動画から、お好きな順番でご覧ください。</p>
+  <h3 style="margin-top:18px">レベルの目安</h3>
+  <ul class="lvlist">
+    <li><span class="mlv" data-lv="初級">🌱 初級</span><span>はじめての方向け。専門用語を使わず、悩みの仕組みをやさしく解説します。まずはここから。</span></li>
+    <li><span class="mlv" data-lv="中級">🌿 中級</span><span>心の仕組みをもっと深く知りたい方へ。愛着スタイル・防衛機制・相似形などを、事例とあわせて紐解きます。</span></li>
+    <li><span class="mlv" data-lv="上級">🌳 上級</span><span>脳フェーズ（ボス猿脳など）の言葉も使う、本格的な内容です。セッションで修正に取り組んでいる方におすすめです。</span></li>
+  </ul>
+  <h3>プロフィール</h3>
+  <div class="prof">
+    <img src="images/profile.jpg" alt="長田絵里子のイラスト" loading="lazy">
+    <div>
+      <b>長田絵里子</b><small>深層愛着メソッド カウンセラー</small>
+      <p>1988年10月生まれ。夫と娘の三人家族。</p>
+      <p>卒業後はアパレル会社に勤務。会社員の傍ら、フラクタル心理学に出会い、カウンセリングをスタート（2018年〜）。</p>
+      <p>現在は、【愛着の傷 × 深層意識 × チャイルド修復のハイブリッド修正法】である「深層愛着メソッド」で、カウンセリングを提供しています。</p>
+    </div>
+  </div>
+</div></section>
+
 <div class="band">
   <div class="wrap">
     <h3>動画で学んだことを、あなたの関係に。</h3>
@@ -207,7 +250,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:28px 16px}
     <p class="sub"><a href="session/">直接のご相談は、体験セッションへ</a></p>
   </div>
 </div>
-<footer>© 長田絵里子</footer>
+<footer><a href="#about" style="color:inherit">このサイトについて・プロフィール</a><br>© 長田絵里子</footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
   <button class="close" id="close" aria-label="閉じる">×</button>
@@ -479,7 +522,8 @@ const RANKING = [29, 30, 32, 31, 33];
   // NEW：新しく追加した順に上から3本だけ（追加から14日以内）
   const NEWSET = new Set(ITEMS.filter(i=>i.url && i.added).slice(0,3));
   const isNew = it => NEWSET.has(it) && (Date.now() - new Date(it.added+"T00:00:00+09:00")) < 14*864e5;
-  const marks = it => (EP.has(it)||isNew(it)) ? `<div class="marks">${isNew(it)?'<span class="new">NEW</span>':""}${EP.has(it)?`<span class="ep">#${String(EP.get(it)).padStart(2,"0")}</span>`:""}</div>` : "";
+  const LVI = {初級:"🌱",中級:"🌿",上級:"🌳"};
+  const marks = it => (EP.has(it)||it.level) ? `<div class="marks">${it.level?`<span class="mlv" data-lv="${esc(it.level)}">${LVI[it.level]} ${esc(it.level)}</span>`:""}${EP.has(it)?`<span class="ep">#${String(EP.get(it)).padStart(2,"0")}</span>`:""}</div>` : "";
   function thumbHTML(it){
     const audio = it.type==="音声";
     const label = it.url ? (it.duration || (audio ? "音声" : "動画")) : "準備中";
@@ -491,7 +535,7 @@ const RANKING = [29, 30, 32, 31, 33];
       <div class="copy">${it.kicker?`<span class="kicker">${esc(it.kicker)}</span>`:""}<p class="catch" style="--fs:${fs(it.catch || it.title)}cqw">${fmt(it.catch || it.title)}</p></div>
       ${marks(it)}${play}${badge}</div>`;
   }
-  const meta = it => `<div><span class="tag" data-cat="${esc(it.category)}">${esc(it.category)}</span><span class="type">${esc(it.type)}</span>${it.level?`<span class="lv" data-lv="${esc(it.level)}">${{初級:"🌱",中級:"🌿",上級:"🌳"}[it.level]} ${esc(it.level)}</span>`:""}${it.pdf?'<span class="has-doc">📄 資料あり</span>':""}</div>`;
+  const meta = it => `<div><span class="tag" data-cat="${esc(it.category)}">${esc(it.category)}</span><span class="type">${esc(it.type)}</span>${isNew(it)?'<span class="newtag">NEW</span>':""}${it.pdf?'<span class="has-doc">📄 資料あり</span>':""}</div>`;
 
   const cats = ["すべて", ...new Set(ITEMS.map(i=>i.category))];
   let cur = "すべて", q = "", lv = "すべて";
