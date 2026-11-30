@@ -105,6 +105,14 @@ article[data-cat]{border-top:4px solid var(--cc,#e6337f)}
 [data-cat="心理学"]{--cc:#8a5a14;--cs:#fbf1df}
 .tag[data-cat]{color:var(--cc);background:var(--cs)}
 .cats button[data-c]:not([data-c="すべて"])::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--cc,#ccc)}
+.lv{display:inline-block;font-size:.72rem;font-weight:800;padding:1px 9px;border-radius:999px;margin-left:6px;border:1.5px solid}
+.lv[data-lv="初級"]{color:#1f8a4c;border-color:#8fd3a9;background:#eefaf2}
+.lv[data-lv="中級"]{color:#b06a00;border-color:#f0c77a;background:#fff6e5}
+.lv[data-lv="上級"]{color:#b1265a;border-color:#ef9bb9;background:#fdeef3}
+.lvbar{max-width:1120px;margin:0 auto;padding:10px 16px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+.lvbar button{font:inherit;font-size:.82rem;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer;color:var(--text)}
+.lvbar button[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:700}
+.lvnote{width:100%;font-size:.76rem;color:var(--muted);line-height:1.5}
 .tag{display:inline-block;font-size:.75rem;color:var(--pink);background:var(--pink-soft);padding:2px 10px;border-radius:999px;font-weight:700}
 .type{display:inline-block;font-size:.72rem;color:var(--muted);border:1px solid var(--line);padding:1px 8px;border-radius:999px;margin-left:6px}
 
@@ -180,6 +188,8 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:28px 16px}
 </header>
 
 <nav class="cats" aria-label="カテゴリ"><ul id="cats"></ul></nav>
+<div class="lvbar" id="lvbar">レベル：<button data-lv="すべて" aria-pressed="true">すべて</button><button data-lv="初級">🌱 初級</button><button data-lv="中級">🌿 中級</button><button data-lv="上級">🌳 上級</button>
+<span class="lvnote">🌱初級＝はじめての方向け　🌿中級＝心の仕組みを深く知りたい方　🌳上級＝専門用語（脳フェーズなど）も使う、修正に取り組んでいる方向け</span></div>
 
 <main class="wrap">
   <div class="hero" id="hero"></div>
@@ -233,180 +243,180 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;padding:28px 16px}
    ========================================================= */
 const ITEMS = [
   { title:"“気の強い子”の陰で身を引いていた私が、仕事で選ばれる人に変わった理由【お客様事例】",
-    category:"お客様事例", type:"動画", duration:"", added:"2026-11-28",
+    level:"初級", category:"お客様事例", type:"動画", duration:"", added:"2026-11-28",
     desc:"人のために一生懸命尽くしているのに、なぜか「都合よく使われている」と虚しくなる。\nお客さまに「お金がない」と言われると、すぐに提案を引っ込めてしまう。\n本当は発信したいのに、「私なんかが言っていいのかな」と遠慮してしまう…。\n\nそんな悩みを抱え、専門職として独立を準備していた女性の事例です。\n\nセッションでたどり着いたのは、小学校高学年の校庭の記憶。\n本当はやりたくない遊びでも、気の強いリーダー格の女の子に逆らえず付き合っていたこと。\n誘いを断った翌日に、靴を隠されたこと。\nそのとき心に刻まれたのは、\n**「自分は格下。強い人に従っていないと価値がない」「断ると攻撃される」**という思い込みでした。\n\nこの思い込みが、大人になった今も、仕事の場で「相似形」になって動いていたのです。\n\nこの動画では、\n子どもの頃の生存戦略が、価格の提案やリーダーシップ、発信にどう表れていたのか、\nそして深層意識が書き換わったことで、仕事の現実がどう動き出したのかを、アニメーションでご紹介します。\n\n※ご本人の許可をいただき、個人が特定されないよう一部を変えてお伝えしています。\n※実際にお渡しした修正文に近い内容を、短縮してご紹介しています。",
     url:"https://youtu.be/04onE87CwEY", thumb:"images/thumb-jirei01.jpg" },
   { title:"なぜ同じ悩みをくり返すのか？ 今の現実は、過去の思考回路と「相似形」で動いている",
-    category:"心理学", type:"動画", duration:"", added:"2026-11-27",
+    level:"初級", category:"心理学", type:"動画", duration:"", added:"2026-11-27",
     kicker:"なぜ同じ悩みをくり返す？", catch:"今の現実は過去の\n**相似形**",
     desc:"付き合う相手が変わっても、いつも同じような理由で別れてしまう。\n職場を変えても、また同じようなタイプの上司に苦しめられる。\n「私って、呪われているのかな？」と思ったことはありませんか？\n\n実はこれには、はっきりとした仕組みがあります。\n今の現実は、子どもの頃につくられた思考回路と、大きさを変えて同じ形をくり返す\n**「相似形（フラクタル）」**で動いているのです。\n\nこの動画では、\n思考回路をつくる3つの部分（前提・自分への決めつけ・行動のルール）や、\n登場人物と舞台だけが入れ替わって同じ悩みがくり返される仕組みを、3つの具体例とあわせて紐解きます。\nなぜわざわざ苦しい形をくり返してしまうのかという理由と、\nあなたの「相似形」を見つけるワークもあります。\n\n「どうしていつも同じことで悩むんだろう」\nそんな方は、ぜひ最後までご覧ください。",
     pdf:[{label:"資料を見る（PDF）", url:"docs/onaji-nayami-shiryou.pdf"},{label:"まとめ資料を見る（図解版・PDF）", url:"docs/onaji-nayami-soujikei.pdf"}],
     url:"https://youtu.be/G42uchXzVOw", thumb:"images/thumb-soujikei-v6.jpg" },
   { title:"良い人に出会えても「どうせ」と逃げてしまうのはなぜ？ 今の婚活は、子どもの頃の思考回路と「相似形」で動いている",
-    category:"婚活", type:"動画", duration:"", added:"2026-11-27",
+    level:"中級", category:"婚活", type:"動画", duration:"", added:"2026-11-27",
     kicker:"良い人に出会えても…", catch:"「どうせ」と逃げるのは\n**過去の相似形**",
     desc:"素敵な人に出会えて、「また会いましょう」と言ってもらえた。\nそれなのに、「どうせ私は嫌われる」「どうせ社交辞令だ」という声が消えず、返信できない…。\n\nこの動画では、仕事ではトップクラスの成績を出しているのに、婚活になると自分から手を離してしまう女性の事例から、\n子どもの頃につくられた思考回路\n**「どうせ、頑張ったってお母さんの1番は取り戻せない。自分は何においても1番になれない。じゃあ、もういいや。」**\nが、今の婚活で「相似形」になって動いている仕組みを紐解きます。\n\nなぜ仕事では1番になれるのに、恋愛では逃げてしまうのか。\n思考回路を書き換えるための3つのステップと、今日からできる練習もお伝えします。\n\n「惹かれている人ほど、なぜか自分から離れてしまう」\nそんな方は、ぜひ最後までご覧ください。",
     pdf:"docs/douse-nigeru.pdf",
     url:"https://youtu.be/VKp4oIMfPbw", thumb:"images/thumb-douse-v6.jpg" },
   { title:"「思考が現実化する」は本当？ 心のクセを直すと、現実が変わる仕組み",
-    category:"心理学", type:"動画", duration:"", added:"2026-11-26",
+    level:"初級", category:"心理学", type:"動画", duration:"", added:"2026-11-26",
     kicker:"ポジティブに考えても…", catch:"現実を動かすのは\n**心のクセ**",
     desc:"「私は愛される」「幸せな結婚ができる」と、何度も唱えてみた。\nそれなのに何も変わらず、また同じような人を好きになって、同じように傷ついてしまう…。\n\n現実が変わらないのは、あなたの努力や前向きさが足りないからではありません。\n私たちの行動を動かしているのは、頭で考えていることだけではないからです。\n\n心の奥には、子どもの頃から少しずつ身につけてきた\n**「心のクセ」**という思い込みがあります。\n\nこの動画では、\n「どうせ私は大切にされない」「我慢しないと愛されない」という心のクセが、\n選ぶ人・受け取り方・行動を変え、悲しいループをつくっていく仕組みと、\n心のクセに気づいて直すと、何がどう変わっていくのかを、やさしく紐解きます。\n\n「ポジティブに考えようと、無理をしなくていい」\nそう感じたい方は、ぜひ最後までご覧ください。",
     pdf:"docs/kokoro-no-kuse.pdf",
     url:"https://youtu.be/6LwGaBSxf5c", thumb:"images/thumb-kokorokuse-v6.jpg" },
   { title:"「思考が現実化する」の本当の意味 なぜ同じ恋愛をくり返すのか？",
-    category:"心理学", type:"動画", duration:"", added:"2026-11-26",
+    level:"初級", category:"心理学", type:"動画", duration:"", added:"2026-11-26",
     kicker:"思考が現実化するって…", catch:"本当の意味は\n**やっぱりね**",
     desc:"「私は愛される」とポジティブに考えてみた。\n違う人を選んだはずなのに、いつも同じパターンで別れてしまう。\n失恋のたびに「この感情、前にも味わった」「やっぱりね」と感じる…。\n\n実はその**「やっぱりね」**という感覚こそが、\n「思考が現実化している」サインなのかもしれません。\n\n現実になっているのは、頭で考えている5％の思考ではなく、\n自分では見えない95％の「心の奥の思い込み」の方なのです。\n\nこの動画では、\n子どもの頃に親に感じたさみしさから生まれる思い込みや、\n相手が変わっても同じ恋愛をくり返してしまう仕組み、\nそして思い込みを書き換えると、過去の見え方も未来も変わっていく理由を紐解きます。\n恋愛のパターンを見つける、かんたんなワークもあります。\n\n「ポジティブに考えても、なぜか恋愛がうまくいかない」\nそんな方は、ぜひ最後までご覧ください。",
     pdf:"docs/shikou-genjitsuka-2.pdf",
     url:"https://youtu.be/ZTebeLdQXaA", thumb:"images/thumb-shikou2-v6.jpg" },
   { title:"苦しい恋をやめられないのは、あなたのせいじゃない",
-    category:"恋愛", type:"動画", duration:"", added:"2026-11-26",
+    level:"初級", category:"恋愛", type:"動画", duration:"", added:"2026-11-26",
     kicker:"苦しい恋をやめられない…", catch:"あなたのせいじゃない\n**愛の挫折**",
     desc:"いつも同じような恋愛で苦しくなる。\n大切にしてくれない男性ほど、なぜか気になってしまう。\n「もうやめたい」と思っているのに、離れられない…。\n\n同じ恋をくり返してしまうのは、あなたの意志が弱いからでも、恋愛が下手だからでもありません。\n\n子どもの頃に満たされなかった「もっと大切にしてほしかった」という思い、\n**「愛の挫折」**が、大人になった今の恋愛に影響していることがあるのです。\n\nこの動画では、\n幸せで安心できる恋ほど物足りなく感じてしまう「恋愛の矛盾」の正体や、\n「今度こそ愛されたい」と、昔の痛みに何度も再挑戦してしまう心の仕組み（反復強迫）を、\nある30代女性の例とあわせて、やさしく紐解きます。\n\n「もう、苦しい恋はやめたい」\nそんな方は、ぜひ最後までご覧ください。",
     pdf:"docs/kurushii-koi.pdf",
     url:"https://youtu.be/BqvGHytlQmc", thumb:"images/thumb-day1-v6.jpg" },
   { title:"つい八つ当たり・スマホに逃げるのはなぜ？ 心を守る「防衛機制」の4段階と成熟への道",
-    category:"自己理解", type:"動画", duration:"", added:"2026-11-26",
+    level:"中級", category:"自己理解", type:"動画", duration:"", added:"2026-11-26",
     kicker:"つい八つ当たりしてしまう…", catch:"心を守るための\n**防衛機制**",
     desc:"つらいとき、ついスマホゲームや動画に逃げてしまう。\n気持ちがあふれて、相手に強く当たってしまう。\nあとから「なんであんなこと言ったんだろう」と後悔する…。\n\nそれは、あなたの性格が悪いからではありません。\n心が壊れないように働く、無意識の安全装置**「防衛機制」**かもしれないのです。\n\nこの動画では、\n防衛機制が赤ちゃんの頃から備わっている理由や、\n現実を拒絶する「病的な防衛」、感情を行動でぶつける「未熟な防衛」、\n我慢やすり替えで乗り切る「神経症的な防衛」、痛みを価値に変える「成熟した防衛」という4つの段階を紐解きます。\nさらに、自分の防衛のパターンに気づき、成熟した方法を選び直すためのヒントもお伝えします。\n\n「もう、同じ反応で人間関係をこじらせたくない」\nそんな方は、ぜひ最後までご覧ください。",
     pdf:[{label:"資料①を見る（防衛機制の4段階・PDF）", url:"docs/bouei-4dankai.pdf"},{label:"資料②を見る（心の成熟プロセス・PDF）", url:"docs/bouei-kaijo-flow.pdf"}],
     url:"https://youtu.be/eJJV0YVvQ2I", thumb:"images/thumb-bouei-v6.jpg" },
   { title:"「嫌です」が言えないのはなぜ？ 心の境界線（バウンダリー）でつくる、心地よい人間関係",
-    category:"人間関係", type:"動画", duration:"", added:"2026-11-26",
+    level:"初級", category:"人間関係", type:"動画", duration:"", added:"2026-11-26",
     kicker:"「嫌です」が言えない…", catch:"心の境界線が\n**あいまい**？",
     desc:"頼まれると断れない。\n「私が我慢すればいい」と、つい引き受けてしまう。\n反対に、「助けて」がどうしても言えない…。\n\nそれは、あなたと相手の間にある**「心の境界線（バウンダリー）」**が、あいまいになっているサインかもしれません。\n\n境界線とは、冷たい「壁」ではなく、風と光を通すやさしい「お花の柵」のようなもの。\n\nこの動画では、\n自分で背負うべき「ナップザック」と、助けを求めていい「巨石」という2つの荷物のたとえや、\n「NO」と言えない迎合タイプ、「助けて」と言えない回避タイプ、\n相手の「NO」を受け入れられない支配タイプ、相手の痛みに無関心な無反応タイプという4つのケースから、\n境界線の問題がどう人間関係をこじらせるのかを紐解きます。\nさらに、壊れた柵を修理して、自分らしく心地よい関係をつくるヒントもお伝えします。\n\n「もう、人に振り回されて疲れたくない」\nそんな方は、ぜひ最後までご覧ください。",
     pdf:"docs/kyoukaisen.pdf",
     url:"https://youtu.be/keVjJXCrWVc", thumb:"images/thumb-kyoukai-v6.jpg" },
   { title:"胸のざわざわ・喉のつかえは心のサイン？ 身体からはじめるセルフカウンセリング",
-    category:"自己理解", type:"動画", duration:"", added:"2026-11-26",
+    level:"初級", category:"自己理解", type:"動画", duration:"", added:"2026-11-26",
     kicker:"胸がぎゅっとする…", catch:"身体からの\n**心のサイン**",
     desc:"つらいことがあると、胸がぎゅっとする。\n言いたいことを飲み込むと、喉がつかえる。\nなんとなく、みぞおちが重い…。\n\n感情は、まず身体に現れます。\nその**「なんとなくの感覚」**こそが、心の奥に触れるための大切なサインなのです。\n\nこの動画では、\n胸・喉・肩・みぞおち・お腹・足腰など、身体の場所ごとの心のテーマや、\nあなたを守ろうとしている心の中の「部分（パーツ）」との対話のしかたを紐解きます。\nさらに、家でも続けられるセルフワークの5つのステップと、\n書き込んで使えるワークシートもお届けします。\n\n「頭で考えても、気持ちが楽にならない」\nそんな方は、ぜひ身体の声に耳を傾けてみてください。",
     pdf:[{label:"資料・ワークシートを見る（PDF）", url:"docs/karada-self-counseling.pdf"}],
     url:"https://youtu.be/Q_xsgtL5jOE", thumb:"images/thumb-karada-v6.jpg" },
   { title:"彼の態度ひとつで心が乱れるのはなぜ？ 愛着の傷が癒えて「安心して愛される私」に戻るまで",
-    category:"恋愛", type:"動画", duration:"", added:"2026-11-26",
+    level:"初級", category:"恋愛", type:"動画", duration:"", added:"2026-11-26",
     kicker:"彼の態度で心が乱れる…", catch:"心の奥にある\n**愛着の傷**",
     desc:"彼の態度ひとつで気持ちが乱れる。\n嫌われるのが怖くて、本音が言えない。\n愛されるために、つい頑張りすぎてしまう…。\n\nそれはすべて、心の奥にある**「愛着の傷（愛着不安）」**が反応しているサインです。\n\nこの動画では、\n幼少期の愛され方がつくる「恋愛の設計図（愛着スタイル）」や、\n依存と愛着不安の違い、傷つかないために働く心の「防衛」、\n子どもの頃に家族の中で担ってきた役割（アダルトチルドレン）が恋愛にどう表れるのかを紐解きます。\nさらに、心の状態に合わせた癒しのステップと、\n「安心して愛される私」に戻っていく愛着の再形成のプロセスもお伝えします。\n\n「もう、不安な恋愛から抜け出したい」\nそんな方は、ぜひ最後までご覧ください。",
     pdf:"docs/shinsou-aichaku-care.pdf",
     url:"https://youtu.be/i8UnWmWmbpI", thumb:"images/thumb-aichaku-v6.jpg" },
   { title:"愛しているつもりが、実は依存？ 役割の愛・共依存の愛・存在の愛の違い",
-    category:"恋愛", type:"動画", duration:"", added:"2026-11-26",
+    level:"中級", category:"恋愛", type:"動画", duration:"", added:"2026-11-26",
     kicker:"愛しているつもりが…", catch:"愛じゃなく\n**依存**かも？！",
     desc:"相手がいないと、自分が壊れそうなほど不安になる。\n相手の機嫌ひとつで、自分の価値が上がったり下がったりする。\n「苦しいこと＝深い愛」だと思っていませんか？\n\n実はそれ、愛ではなく**「依存」**かもしれません。\n\nこの動画では、\n「相手がいないと壊れる」という恐怖からくる共依存の愛と、\n相手そのものではなく「自分の欠けを埋めてくれる役割」に恋をするチャイルドの愛、\nそして、相手の良い面も悪い面も丸ごと受け入れる成熟した「存在の愛」の違いを紐解きます。\nあなたの「愛の正体」を見抜くチェックリストや、存在の愛へ移っていく4つのステップもあります。\n\n「もう、苦しい愛を愛と呼びたくない」\nそんな方は、ぜひ最後までご覧ください。",
     pdf:"docs/ai-3kouzou.pdf",
     url:"https://youtu.be/nf-ebkOgN64", thumb:"images/thumb-ai3-v6.jpg" },
   { title:"願いが叶わないのはなぜ？ 脳の成長度でわかる「インナーチャイルド」の正体と修正法",
-    category:"心理学", type:"動画", duration:"", added:"2026-11-26",
+    level:"上級", category:"心理学", type:"動画", duration:"", added:"2026-11-26",
     kicker:"願いが叶わないのは…", catch:"インナーチャイルドの\n**正体**を見破れ",
     desc:"ネガティブな感情を手放してみた。\n叶った後をイメージしてみた。\nノートに本音を書き出してみた。\nそれなのに、なぜか願いが叶わない…。\n\nそれは、願いに「制限」をかけている心の奥の思考回路、\n**「インナーチャイルド」**がそのままだからかもしれません。\n\nこの動画では、\n恐竜脳・ボス猿脳・チンピラ猿脳・奉仕サル脳・人間脳・神脳という脳の成長度ごとに、\nインナーチャイルドがどんな考えで、今の場所にとどまろうとしているのか、その特徴と本性を紐解きます。\nさらに、実際の相談事例をもとに「これはどの脳を使っている？」を見抜くワークや、\n脳の成長度に合わせた正しい修正のしかたもお伝えします。\n\n「修正しているのに、なかなか変わらない」\nそんな方は、ぜひ最後までご覧ください。",
     pdf:[{label:"資料を見る（セミナーテキスト・PDF）", url:"docs/seichoudo-shuusei.pdf"}],
     url:"https://youtu.be/ap0IAuzsMWI", thumb:"images/thumb-ic-v6.jpg" },
   { title:"なぜ私たちは「悩みから抜け出せない」のか？ 治せないのは弱いからではない、脳と神経の「生存構造」",
-    category:"自己理解", type:"動画", duration:"", added:"2026-11-26",
+    level:"中級", category:"自己理解", type:"動画", duration:"", added:"2026-11-26",
     kicker:"分かっているのに…", catch:"弱いからじゃなく\n**生存構造**",
     desc:"「また同じ失敗をくり返してしまった」\n「頭では分かっているのに、感情がコントロールできない」\nそんな自分を、「私はダメな人間だ」と責めていませんか？\n\n昔の痛みに引き戻されてしまうのは、心が弱いからではありません。\nあなたを守るために、脳と神経が**「そうせざるを得ない」**仕組みになっているからです。\n\nこの動画では、\n脳が「喜び」よりも「危険」を優先して記録する理由や、\n昔の痛みのフィルターを通して今の出来事を見てしまう仕組み、\nそして、かつて自分を守ってくれた防衛のやり方を手放せない理由を紐解きます。\nさらに、「言い聞かせ」ではなく、安心できる体験を積み重ねて回復していく道筋もお伝えします。\n\n「どうして私は抜け出せないの？」\nそう感じている方こそ、ぜひ最後までご覧ください。",
     pdf:"docs/seizon-kouzou.pdf",
     url:"https://youtu.be/C9KRDqB83K0", thumb:"images/thumb-nukedasenai-v6.jpg" },
   { title:"「どうして私じゃダメだったの？」を卒業する 追いかける恋から、安心できる愛へ",
-    category:"恋愛", type:"動画", duration:"", added:"2026-11-26",
+    level:"初級", category:"恋愛", type:"動画", duration:"", added:"2026-11-26",
     kicker:"どうして私じゃダメだったの？", catch:"苦しさは愛じゃなく\n**依存状態**",
     desc:"元彼がどうしても忘れられない。\n「なんで私じゃダメだったんだろう」という問いが、頭から離れない。\n婚活をしても、つい元彼と比べてしまう…。\n\nその苦しさは、「愛の深さ」ではありません。\nたまにもらえる優しさに強く反応してしまう、脳の**「依存状態」**なのです。\n\n選ばれなかったのは、あなたに価値がなかったからではありません。\n\nこの動画では、\n「彼を愛していた」の奥に隠れている本当の気持ちや、\n私たちが「現実」ではなく「期待」から離れられない理由、\nそして、安心させてくれる人を「なんか違う」と感じてしまう心の仕組みを紐解きます。\n心のレントゲンのワークや、元の苦しい恋に戻らないためのステップもあります。\n\n「もう、追いかける恋は終わりにしたい」\nそんな方は、ぜひ最後までご覧ください。",
     pdf:"docs/oikakeru-koi.pdf",
     url:"https://youtu.be/UULfw42gKQw", thumb:"images/thumb-oikake-v6.jpg" },
   { title:"恋愛がうまくいかないのは相手のせい？ 脳の階層でわかる、恋が壊れる「王様の法」",
-    category:"恋愛", type:"動画", duration:"", added:"2026-11-26",
+    level:"上級", category:"恋愛", type:"動画", duration:"", added:"2026-11-26",
     kicker:"恋愛がうまくいかない…", catch:"相手のせいじゃなく\n**脳の階層**",
     desc:"「どうして分かってくれないの？」\n「こんなに頑張ってるのに、大事にされない」\n恋愛がうまくいかないとき、つい相手のせいにしたくなりませんか？\n\n実は、恋愛の悩みは「相手のせい」ではありません。\nあなたの脳が、次の階層へ成長しようとしている**「成長のサイン」**なのです。\n\nこの動画では、\n恐竜脳・ボス猿脳・サル脳・人間脳・神脳という脳の成長の階層から、\n子どもの頃に作られた「相手は私の願いを叶えるべき」という「王様の法」が、\n恋人に向けられて関係が壊れていく仕組みを、夫婦の事例とあわせて紐解きます。\nさらに、「愛とは何か？」という言葉の定義を、子どもの心から大人の心へ書き換えるワークもあります。\n\n「もう、同じ理由で恋を壊したくない」\nそんな方は、ぜひ最後までご覧ください。",
     pdf:"docs/ren-ai-kaisou.pdf",
     url:"https://youtu.be/zIHxjpb9oZg", thumb:"images/thumb-ousama-v6.jpg" },
   { title:"修正したのに現実が揺れるのはなぜ？ 脳の深層が書き換わるときの「揺り戻し」",
-    category:"自己理解", type:"動画", duration:"", added:"2026-11-26",
+    level:"上級", category:"自己理解", type:"動画", duration:"", added:"2026-11-26",
     kicker:"また苦しくなった…", catch:"後退じゃなく\n**揺り戻し**",
     desc:"心の修正に取り組んでいるのに、\n上司に理不尽に叱られる、パートナーが離れていく、子どもが荒れる…。\n「やっぱり私はダメなんだ」「前より悪くなっている」と感じていませんか？\n\nでもそれは、後退ではありません。\n脳の最も深い安全システムが書き換わるときに起こる**「揺り戻し」**かもしれないのです。\n\nこの動画では、\n愛着の傷が地層のように重なっている仕組みや、\n脳が過去の痛みを「今の現実」に映し出して書き換えようとする理由から、\n揺り戻しが起こる4つの構造と、\nそれが「現実の問題」なのか「過去の反射」なのかを見分ける方法、\nそして揺り戻しを乗り越えるための3つのステップを紐解きます。\n\n「修正しているのに、なぜかつらい」\nそんな方こそ、ぜひ最後までご覧ください。",
     note:"体の症状（じんましん・むくみ・発熱・強い落ち込みや疲れなど）が出たときは、自己判断せず、医療機関にもご相談ください。",
     pdf:"docs/yurimodoshi.pdf",
     url:"https://youtu.be/FvpbyoqIcGw", thumb:"images/thumb-yuri-v6.jpg" },
   { title:"癒やしが遅いのは弱いからじゃない？ 「安全基地」が決める脳の構造と尊厳の回復",
-    category:"自己理解", type:"動画", duration:"", added:"2026-11-26",
+    level:"中級", category:"自己理解", type:"動画", duration:"", added:"2026-11-26",
     kicker:"癒やしが遅いのは…", catch:"弱いからじゃなく\n**強すぎた**？！",
     desc:"いろいろ学んで、向き合ってきたのに、なぜか心の傷が癒えない。\n「私の努力が足りないのかな」「心が弱いのかな」と、自分を責めていませんか？\n\n実は、癒やしの速さを決めているのは、気合いや心の強さではありません。\nそばに**「安全基地」**があったかどうかという、脳の構造なのです。\n\nこの動画では、\n安心して気持ちを受け止めてもらえる「二者構造」と、\n痛みを感じる役と癒やす役を、自分ひとりで同時に担ってきた「一者構造」の違いから、\n癒やしに時間がかかる本当の理由と、\nあなたが本来持っている強さ、そして尊厳を取り戻すためのワークを紐解きます。\n\n「私は弱かったのではなく、強すぎたんだ」\nそう気づきたい方は、ぜひ最後までご覧ください。",
     pdf:[{label:"資料①を見る（PDF）", url:"docs/iyashi-a.pdf"},{label:"資料②を見る（図解版・PDF）", url:"docs/iyashi-b.pdf"}],
     url:"https://youtu.be/N5T44QWtPeg", thumb:"images/thumb-iyashi-v6.jpg" },
   { title:"すぐイラッとするのは性格のせい？ 脳の階層でわかる「4つの怒り」の正体",
-    category:"人間関係", type:"動画", duration:"", added:"2026-11-25",
+    level:"中級", category:"人間関係", type:"動画", duration:"", added:"2026-11-25",
     kicker:"すぐイラッとする…", catch:"脳の階層でわかる\n**怒りの正体**",
     desc:"思い通りにならないとイラッとする。\n指摘されると、つい言い返してしまう。\n少しのことで「否定された」と感じて、怒りがわいてくる…。\n\nそんな自分を「性格が悪いのかな」と責めていませんか？\n\n実は、怒りは性格ではなく、\n地層のように重なった**「脳の階層」**から生まれています。\n\nこの動画では、\n「わがままの怒り」「未熟な防衛の怒り」「自尊心を守る怒り」「尊厳を守る怒り」という4つの怒りの違いと、\nそれぞれの怒りがどんな行動に出やすいのか、\nそして、表面の怒りから順番に整えていく修正のステップを紐解きます。\n最後には、あなたの怒りの正体を見つけるワークもあります。\n\n「もう、怒りに振り回されたくない」\nそんな方は、ぜひ最後までご覧ください。",
     pdf:"docs/ikari-kouzou.pdf",
     url:"https://youtu.be/pNNhhi04CR4", thumb:"images/thumb-ikari-v6.jpg" },
   { title:"頑張っても報われないのは、幸せの定義がズレているから？ 大人の未来を創る5つのステップ",
-    category:"恋愛", type:"動画", duration:"", added:"2026-11-24",
+    level:"中級", category:"恋愛", type:"動画", duration:"", added:"2026-11-24",
     kicker:"頑張っても報われない…", catch:"幸せの定義が\n**ズレてる**？！",
     desc:"こんなに頑張っているのに、なぜか心から安心できない。\n誰かがそばにいてくれたら、選んでくれたら…と、\nいつも幸せを「外側」に探していませんか？\n\n実は、**「幸せの定義」**がズレたままだと、\nどれだけ努力しても本当の安心にはたどり着けません。\n\nこの動画では、\n幸せを外からもらおうとする「チャイルド脳」と、\n内側から未来を創る「アダルト脳」の違いから、\n手放すときに感じる不安や恐怖の正体と、\n人生の操縦席を自分に取り戻す5つのステップを紐解きます。\n最後には、あなたの未来を設計するワークもあります。\n\n「もう、誰かに幸せを委ねる人生を終わりにしたい」\nそんな方は、ぜひ最後までご覧ください。",
     pdf:"docs/otona-mirai.pdf",
     url:"https://youtu.be/BhFKfj7k268", thumb:"images/thumb-mirai-v6.jpg" },
   { title:"なぜ同じタイプばかり選ぶの？ 「仮面」を外して、アダルトで幸せになる",
-    category:"恋愛", type:"動画", duration:"", added:"2026-11-24",
+    level:"中級", category:"恋愛", type:"動画", duration:"", added:"2026-11-24",
     kicker:"同じタイプばかり選ぶ…", catch:"「仮面」同士の\n**偽りの恋**？！",
     desc:"気づけば、また同じタイプの人を好きになっている。\n同じように依存して、同じような結末を迎えてしまう…。\n\nそれは偶然ではありません。\n親に愛されるために身につけた**「仮面（ペルソナ）」**同士が、\n磁石のように引き合っているのかもしれないのです。\n\nこの動画では、\nユング心理学の「ペルソナ」と「個性化」という考え方から、\n同じ痛みをくり返す恋愛の仕組みと、\n仮面を外して本当の自分を見つけ、\n未来を一緒に創れるパートナーを選ぶための3つのステップを紐解きます。\n\n「もう、同じ恋で傷つきたくない」\nそんな方は、ぜひ最後までご覧ください。",
     pdf:"docs/kamen-koi.pdf",
     url:"https://youtu.be/6Z0lN5tZ5Ow", thumb:"images/thumb-kamen-v6.jpg" },
   { title:"なぜ「同じ不幸」を繰り返すのか？ 依存が壊れるのは、自分を取り戻すため",
-    category:"恋愛", type:"動画", duration:"", added:"2026-11-24",
+    level:"中級", category:"恋愛", type:"動画", duration:"", added:"2026-11-24",
     kicker:"恋愛も仕事も、なぜか…", catch:"同じ不幸を\n**繰り返す**？",
     desc:"恋愛でも、仕事でも、人間関係でも。\n相手や場所が変わっても、なぜか同じパターンで苦しくなってしまう…。\n\nそれは、あなたの性格や運のせいではありません。\n脳が、まだ終わっていない**「親の傷」**を終わらせようとして、\n同じ構造の人や状況を引き寄せているのです。\n\nこの動画では、\n「親の反応」が基準になっているチャイルド脳と、\n自分の人生を自分で動かせるアダルト脳の違いから、\n「同じ不幸」がくり返される仕組みと、\n失恋や裏切りといった「依存の崩壊」を、自分を取り戻すきっかけに変える方法を紐解きます。\n\n「もう、同じところをぐるぐる回りたくない」\nそんな方は、ぜひ最後までご覧ください。",
     pdf:"docs/onaji-fukou.pdf",
     url:"https://youtu.be/M6pQdGxu1aM", thumb:"images/thumb-onaji-v6.jpg" },
   { title:"「誰かに選ばれたら幸せ」が、苦しみの元？！ 幸せの定義を書き換える",
-    category:"恋愛", type:"動画", duration:"", added:"2026-11-24",
+    level:"中級", category:"恋愛", type:"動画", duration:"", added:"2026-11-24",
     kicker:"誰かに選ばれたら幸せ？", catch:"その思い込みが\n**苦しみの元**",
     desc:"誰かがそばにいてくれたら。\n誰かが自分を特別扱いしてくれたら。\n誰かが自分の痛みを分かって、埋めてくれたら…。\n\nそんなふうに、幸せを「誰かにしてもらうこと」だと感じていませんか？\n\n実はその**「幸せの定義」**こそが、\nどれだけ頑張っても満たされない苦しみの根本原因かもしれません。\n\nこの動画では、\n幸せの源を自分の外側に置く「チャイルド脳」と、\n自分の内側から未来を創る「アダルト脳」という2つの世界観から、\n「過去の穴埋め」がくり返される仕組みと、\n幸せの定義を大人に書き換える5つのステップを紐解きます。\n\n「もう、誰かに選ばれることに人生を預けたくない」\nそんな方は、ぜひ最後までご覧ください。",
     pdf:"docs/shiawase-teigi.pdf",
     url:"https://youtu.be/g-IDAWEx81k", thumb:"images/thumb-shiawase-v6.jpg" },
   { title:"相談してはいけない人に、相談していませんか？",
-    category:"人間関係", type:"動画", duration:"", added:"2026-11-24",
+    level:"上級", category:"人間関係", type:"動画", duration:"", added:"2026-11-24",
     kicker:"話すほど苦しくなる…", catch:"相談する相手が\n**違う**？！",
     desc:"悩みを話したあと、なぜか余計に苦しくなる。\nいつの間にか「自分が悪いのかも」と思えてくる。\n罪悪感だけが残って、心が少しも軽くならない…。\n\nその苦しさは、あなたの性格の問題ではありません。\n相談する相手の**「脳フェーズ」**を見誤っていることが原因かもしれないのです。\n\nこの動画では、\n幸福度と精神性を決める「5つの脳フェーズ」から、\n「この人は自分より上」という思い込みで相談相手を間違えてしまう理由と、\n幼なじみや家族の事例を通して、\n本当に相談していい人の見分け方を紐解きます。\n\n「もう、話すたびに傷つきたくない」\nそんな方は、ぜひ最後までご覧ください。",
     pdf:"docs/soudan.pdf",
     url:"https://youtu.be/oCbAZsGR2tQ", thumb:"images/thumb-soudan-v6.jpg" },
   { title:"彼を分かろうとするほど、恋が苦しくなる「理解の罠」",
-    category:"恋愛", type:"動画", duration:"", added:"2026-11-24",
+    level:"上級", category:"恋愛", type:"動画", duration:"", added:"2026-11-24",
     kicker:"彼を分かろうとするほど…", catch:"恋が苦しくなる\n**「理解の罠」**",
     desc:"急に音信不通になる。どれだけ尽くしても変わらない。\n話し合おうとすると逃げたり、逆ギレしたりする…。\n\n「なぜ彼はこんな態度をとるの？」\n「彼の気持ちさえ分かれば、前に進めるはず」\nそう思って、彼の心を必死に理解しようとしていませんか？\n\n実は、理解しようとするほど苦しくなる恋には、\n理由があります。\n相手の脳の中に、そもそも**「理解できる構造」**がないことがあるのです。\n\nこの動画では、\n脳の5つのフェーズ（恐竜脳・ボスザル脳・チンピラ猿脳・奉仕ザル脳・人間脳）から、\n被害者意識の強い相手の心の仕組みと、\n「私が理解してあげなきゃ」と頑張る人ほどハマってしまう理由を、\n実際の事例とあわせて紐解きます。\n\n「もう、分かってくれない人に振り回されたくない」\nそんな方は、ぜひ最後までご覧ください。",
     pdf:"docs/rikai-wana.pdf",
     url:"https://youtu.be/vMDcT1ajk9w", thumb:"images/thumb-rikai-v7.jpg" },
   { title:"小さな一言で傷つくのは、性格じゃなく「投影」？！",
-    category:"人間関係", type:"動画", duration:"", added:"2026-11-24",
+    level:"中級", category:"人間関係", type:"動画", duration:"", added:"2026-11-24",
     kicker:"小さな一言で傷つく…", catch:"性格じゃなく\n**「投影」**？！",
     desc:"上司の軽い指摘、友人の何気ない冗談、パートナーのズレた返事…。\nほんの小さな出来事なのに、なぜか必要以上に傷ついたり、怒ってしまったりする。\n\nそれは、あなたの性格のせいではありません。\n過去の痛みを「危険」として覚えている脳が、\n今の出来事に過去を重ねてしまう**「投影」**が起きているのです。\n\nこの動画では、\n投影が起きる脳の仕組みと、\n相手の行動が「弱さ」なのか「構造」なのかを見分ける方法、\nそして、その場で反応を落ち着かせる「3秒ルール」を紐解きます。\n\n「過去の痛みを、もう今に持ち込みたくない」\nそんな方は、ぜひ最後までご覧ください。",
     pdf:"docs/touei.pdf",
     url:"https://youtu.be/qKFVyvA4t4I", thumb:"images/thumb-touei-v6.jpg" },
   { title:"結果を追いかける悪循環からの脱出",
-    category:"自己理解", type:"動画", duration:"", added:"2026-11-24",
+    level:"上級", category:"自己理解", type:"動画", duration:"", added:"2026-11-24",
     kicker:"頑張っているのに…", catch:"結果を追うほど\n**遠ざかる**？！",
     desc:"仕事も恋愛も、人一倍頑張っているのに、なぜか結果が出ない。\n「もっと頑張らなきゃ」「早く結果を出さなきゃ」と焦るほど、\nなぜか状況は悪くなっていく…。\n\n実は、うまくいかないのは、あなたがダメだからではありません。\n**「結果への執着」**が、かえって結果を遠ざけているのです。\n\nこの動画では、\n「自己愛的ボス猿脳」と「奉仕サル脳」という2つのマインドセットから、\n努力が空回りしてしまう悪循環の仕組みと、\n結果を生み出せる自分に成長するためのステップを紐解きます。\n\n「頑張っているのに報われない」\nそんな方こそ、ぜひ最後までご覧ください。",
     pdf:"docs/kekka-akujunkan.pdf",
     url:"https://youtu.be/avHT3K3kmaA", thumb:"images/thumb-kekka-v6.jpg" },
   { title:"繰り返される衝突の罠からの脱出",
-    category:"人間関係", type:"動画", duration:"", added:"2026-11-24",
+    level:"中級", category:"人間関係", type:"動画", duration:"", added:"2026-11-24",
     kicker:"いつも同じケンカ", catch:"原因は\n**「構造」**？！",
     desc:"夫とのすれ違い、家族との衝突、職場での摩擦…。\nなぜか毎回、\"同じパターン\"でぶつかってしまう。\n\n実はそれ、言葉選びの失敗ではありません。\n**「構造」**の問題なのです。\n\nこの動画では、\n感情で反応する「チャイルド」と、関係を育てられる「大人の自分」という2つの視点から、\n衝突がくり返される仕組みと、\nチャイルドに飲まれない大人のコミュニケーション（アサーション）を、\n具体的な返し方とあわせて紐解きます。\n\n「もう同じケンカをくり返したくない」\nそんな方は、ぜひ最後までご覧ください。",
     pdf:"docs/shoutotsu-wana.pdf",
     url:"https://youtu.be/a3huSTcDUAw", thumb:"images/thumb-shoutotsu-v6.jpg" },
   { title:"婚活は、頑張れば頑張るほど、うまくいかない？！",
-    category:"婚活", type:"動画", duration:"", added:"2026-11-24",
+    level:"上級", category:"婚活", type:"動画", duration:"", added:"2026-11-24",
     kicker:"頑張るほど遠のく？", catch:"婚活の\n**パラドックス**",
     desc:"「婚活を頑張っているのに、なぜか結婚にたどり着けない」\n\n行動も変えた。努力もしている。\nそれなのに、結果がついてこない。\n「私の何がいけないの？」と、自分を責めていませんか？\n\n実は、あなたの努力は間違っていません。\nただ、脳の**「移行期」**が終わっていないだけなのです。\n\nこの動画では、\n「ボスザル脳」「チンピラ猿脳」「奉仕ザル脳」という脳の3つの階層から、\n婚活がうまくいかない本当の理由と、\nアップデートを完了させる3つの鍵を紐解きます。\n\n「もう結婚したくないのかも…」\nそう感じている方こそ、ぜひ最後までご覧ください。",
     pdf:"docs/konkatsu-paradox.pdf",
     url:"https://youtu.be/VitprKeFga0", thumb:"images/thumb-konkatsu-v6.jpg" },
   { title:"「思考が現実化する」って、本当？",
-    category:"心理学", type:"動画", duration:"", added:"2026-11-20",
+    level:"初級", category:"心理学", type:"動画", duration:"", added:"2026-11-20",
     kicker:"よく聞くけど…", catch:"「思考が\n**現実化**する」\nって本当？",
     desc:"「思考が現実化する」と言われるけど、\n\n願っているのに、なぜ現実は変わらないのでしょう？\n\n実は、現実を動かしているのは\n「頭で考えていること」だけではありません。\n\n無意識の信念、物事の意味づけ、感情、行動。\nそして、相手との相互作用。\n\nこの動画では、\n「思考が現実化する」という現象を\n心理学的な視点から、その仕組みを紐解きます。\n\n「願っているのに、なぜか同じ現実を繰り返す」\n\nそんな方は、ぜひ見てみてください。",
     pdf:"docs/shikou-genjitsuka.pdf",
     url:"https://youtu.be/iP4mTyXjohw", thumb:"images/thumb-shikou-genjitsuka.jpg" },
   { title:"恋愛を本当に壊すのは価値観じゃなくて、○○？！",
-    category:"恋愛", type:"動画", duration:"", featured:true, added:"2026-11-20",
+    level:"初級", category:"恋愛", type:"動画", duration:"", featured:true, added:"2026-11-20",
     kicker:"まさか私も…？", catch:"恋愛を**壊す**\n本当の原因",
     desc:"「価値観が合わないから、恋愛がうまくいかない」\n\n本当に、そうでしょうか？\n\n実は、恋愛を苦しくしているのは「価値観」そのものではありません。\n\nなぜ、好きなのに不安になるのか？\nなぜ、同じような恋愛を繰り返してしまうのか？\n\nその背景にある、あなた自身も気づいていない\n**「心の仕組み」**を紐解きます。\n\n「もう同じ恋愛を繰り返したくない」\nそんな方は、ぜひ最後までご覧ください。",
     note:"中野プロが途中「中のプロ」と呼ばれていますが、正しくは中野プロです。参考バラエティー番組は『時計仕掛けのマリッジ』です。",
@@ -466,7 +476,9 @@ const RANKING = [29, 30, 32, 31, 33];
   // 番号：URLが入っている動画に、古い順に #01, #02 … と付ける
   const EP = new Map(); ITEMS.filter(i=>i.url).reverse().forEach((it,n)=>EP.set(it, n+1));
   // NEW：added（追加した日）から14日間表示
-  const isNew = it => it.added && (Date.now() - new Date(it.added+"T00:00:00+09:00")) < 14*864e5;
+  // NEW：新しく追加した順に上から3本だけ（追加から14日以内）
+  const NEWSET = new Set(ITEMS.filter(i=>i.url && i.added).slice(0,3));
+  const isNew = it => NEWSET.has(it) && (Date.now() - new Date(it.added+"T00:00:00+09:00")) < 14*864e5;
   const marks = it => (EP.has(it)||isNew(it)) ? `<div class="marks">${isNew(it)?'<span class="new">NEW</span>':""}${EP.has(it)?`<span class="ep">#${String(EP.get(it)).padStart(2,"0")}</span>`:""}</div>` : "";
   function thumbHTML(it){
     const audio = it.type==="音声";
@@ -479,10 +491,10 @@ const RANKING = [29, 30, 32, 31, 33];
       <div class="copy">${it.kicker?`<span class="kicker">${esc(it.kicker)}</span>`:""}<p class="catch" style="--fs:${fs(it.catch || it.title)}cqw">${fmt(it.catch || it.title)}</p></div>
       ${marks(it)}${play}${badge}</div>`;
   }
-  const meta = it => `<div><span class="tag" data-cat="${esc(it.category)}">${esc(it.category)}</span><span class="type">${esc(it.type)}</span>${it.pdf?'<span class="has-doc">📄 資料あり</span>':""}</div>`;
+  const meta = it => `<div><span class="tag" data-cat="${esc(it.category)}">${esc(it.category)}</span><span class="type">${esc(it.type)}</span>${it.level?`<span class="lv" data-lv="${esc(it.level)}">${{初級:"🌱",中級:"🌿",上級:"🌳"}[it.level]} ${esc(it.level)}</span>`:""}${it.pdf?'<span class="has-doc">📄 資料あり</span>':""}</div>`;
 
   const cats = ["すべて", ...new Set(ITEMS.map(i=>i.category))];
-  let cur = "すべて", q = "";
+  let cur = "すべて", q = "", lv = "すべて";
 
   $("#cats").innerHTML = cats.map(c=>`<li><button data-c="${esc(c)}" data-cat="${esc(c)}" aria-pressed="${c===cur}">${esc(c)}</button></li>`).join("");
   $("#cats").addEventListener("click", e=>{
@@ -494,10 +506,22 @@ const RANKING = [29, 30, 32, 31, 33];
     const top = document.querySelector("main").getBoundingClientRect().top + scrollY - document.querySelector("header").offsetHeight - document.querySelector(".cats").offsetHeight;
     if(scrollY > top) scrollTo({top, behavior:"smooth"});
   });
+  $("#lvbar").addEventListener("click", e=>{
+    const b = e.target.closest("button"); if(!b) return;
+    lv = b.dataset.lv;
+    document.querySelectorAll("#lvbar button").forEach(x=>x.setAttribute("aria-pressed", x===b));
+    renderGrid();
+  });
   $("#q").addEventListener("input", e=>{ q = e.target.value.trim(); renderGrid(); });
 
   function renderHero(){
-    const fi = Math.max(0, ITEMS.findIndex(i=>i.featured));
+    // 毎週月曜日（日本時間）に「今週のおすすめ」が入れ替わる
+    const real = ITEMS.map((it,i)=>i).filter(i=>ITEMS[i].url);
+    const week = Math.floor((Date.now() + 9*36e5 - 4*864e5) / (7*864e5));
+    let seed = (week*2654435761) % 4294967296;
+    const rnd = () => (seed = (seed*1664525 + 1013904223) % 4294967296) / 4294967296;
+    const order = real.map(v=>[rnd(),v]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);
+    const fi = order[0];
     const f = ITEMS[fi];
     $("#hero").innerHTML = `
       <article class="feat" tabindex="0" data-i="${fi}" data-cat="${esc(f.category)}">
@@ -505,19 +529,20 @@ const RANKING = [29, 30, 32, 31, 33];
         <div class="body">${meta(f)}<h2>${esc(f.title)}</h2><p>${plain(f.desc)}</p></div>
       </article>
       <aside class="side">
-        <h3>よく見られている動画</h3>
-        <ol class="rank">${RANKING.filter(i=>ITEMS[i]).map((i,n)=>`
+        <h3>今週のおすすめ</h3>
+        <ol class="rank">${order.slice(1,6).map((i,n)=>`
           <li tabindex="0" data-i="${i}"><span class="n">${n+1}</span>${thumbHTML(ITEMS[i])}<span class="t">${esc(ITEMS[i].title)}</span></li>`).join("")}
         </ol>
       </aside>`;
   }
   function renderGrid(){
     // カテゴリを選んだときや検索中は、大きい枠とランキングを隠して結果だけを見せる
-    $("#hero").style.display = (cur==="すべて" && !q) ? "" : "none";
+    $("#hero").style.display = (cur==="すべて" && !q && lv==="すべて") ? "" : "none";
     const list = ITEMS.map((it,i)=>({it,i})).filter(({it})=>
       (cur==="すべて" || it.category===cur) &&
+      (lv==="すべて" || it.level===lv) &&
       (!q || (it.title+it.desc+it.category).toLowerCase().includes(q.toLowerCase())));
-    $("#list-title").textContent = q ? `「${q}」の検索結果` : (cur==="すべて" ? "新着" : cur);
+    $("#list-title").textContent = q ? `「${q}」の検索結果` : (cur==="すべて" ? (lv==="すべて" ? "新着" : lv+"の動画") : cur + (lv==="すべて" ? "" : "（"+lv+"）"));
     $("#grid").innerHTML = list.length ? list.map(({it,i})=>`
       <article class="card" tabindex="0" data-i="${i}" data-cat="${esc(it.category)}">
         ${thumbHTML(it)}
