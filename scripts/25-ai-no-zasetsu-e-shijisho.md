@@ -7,7 +7,7 @@
 ## 0. はじめに読むこと
 
 ### 作る順番
-1. **人物の設定画（4枚）を先に作る**（下の「1. 人物の設定画」）
+1. **人物の設定画を先に作る**（美咲は作成済み。残りは3枚）（下の「1. 人物の設定画」）
 2. 気に入った設定画を保存し、以降の場面を作るときは**毎回その画像を添付して**「この人物で」と指示する
 3. 場面の絵を、番号順に作る（全部で33枚）
 
@@ -35,20 +35,19 @@
 
 ## 1. 人物の設定画（最初に作る）
 
-### C1　美咲（大人・30代）
-- 30代前半の日本人女性。肩にかかるくらいの、ゆるいウェーブの栗色のボブ
-- やさしい顔立ち。少しさみしそうな目
-- 服：ベージュのニット、またはオフホワイトのブラウス。落ち着いた大人の雰囲気
-```
-Character design sheet of Misaki, a Japanese woman in her early 30s, shoulder-length softly wavy chestnut-brown bob hair, gentle face with slightly sad eyes, wearing a beige knit sweater, calm and mature look. Front view, side view and three-quarter view on a plain light background, full body and close-up of face.
-```
+### C1　美咲（大人・30代）　**作成済み**
+- えりこさんが作った設定画を使う。場面を作るときは、毎回この設定画を添付する
+- 30代の日本人女性。前髪のある、肩にかかるくらいのゆるいウェーブの栗色ボブ
+- 茶色の目。やさしく、少しさみしそうな表情
+- 服：ベージュのざっくりしたニット、ダークグレーのパンツ、茶色のローファー
+- 場面によって服を変えない（最後まで同じ服で統一すると、同じ人だと分かりやすい）
 
 ### C2　子どもの頃の美咲（5〜6歳）
-- 美咲と同じ栗色の髪、同じ目の形（同じ人だと分かるように）
-- 髪型：肩までのボブに、前髪
+- 美咲と同じ栗色の髪、同じ茶色の目、同じ前髪（同じ人だと分かるように）
+- 髪型：肩までのゆるいウェーブのボブに、前髪
 - 服：黄色いワンピース（子どもの頃の場面は、すべてこの服で統一）
 ```
-Character design sheet of young Misaki, a 5-year-old Japanese girl, the childhood version of the woman in the attached image, same chestnut-brown hair and same eye shape, shoulder-length bob with bangs, wearing a simple yellow dress. Front view, side view and three-quarter view on a plain light background.
+Character design sheet of young Misaki, a 5-year-old Japanese girl, the childhood version of the woman in the attached image, same chestnut-brown wavy hair, same brown eyes and same bangs, shoulder-length wavy bob with bangs, wearing a simple yellow dress. Front view, side view and three-quarter view on a plain light background.
 ```
 
 ### C3　お父さん
@@ -293,9 +292,9 @@ Bright morning, Misaki (attached character) walking forward along a tree-lined s
 
 | 種類 | 番号 | 枚数 |
 |---|---|---|
-| 人物の設定画 | C1〜C4 | 4枚 |
+| 人物の設定画 | C1（作成済み）、C2〜C4 | 残り3枚 |
 | 場面の絵 | 01〜33 | 33枚 |
-| **合計** | | **37枚** |
+| **これから作る枚数** | | **36枚** |
 
 ## 4. 編集のときのメモ
 
