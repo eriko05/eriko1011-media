@@ -8,7 +8,7 @@
 
 ### 作る順番
 1. **人物の設定画（4枚）を先に作る**（下の「1. 人物の設定画」）
-2. 気に入った設定画を保存し、以降の場面を作るときは**毎回その画像を添付して**「この人物で」と指示する
+2. 気に入った設定画を保存し、場面の絵は**場面ごとに新しいチャット**で、その場面に出る人物の設定画**だけ**を添付してから指示文を貼る（ほかの絵を入れると、別の人に変わりやすい。これまでの動画でうまくいった方法）
 3. 場面の絵を、番号順に作る（全部で33枚）
 
 ### すべての絵に共通するルール
@@ -24,11 +24,11 @@
   - 書き換えと、そのあと（⑥〜⑦）：朝の光、あたたかい金色、明るい色
 
 ### 英語の指示文について
-各場面の **英語の指示文** は、そのまま画像生成AIに貼り付けて使えます。日本語で指示しても作れますが、英語のほうが思った絵になりやすいです。毎回、最後に下の「共通の指示文」を付けてください。
+各場面の **英語の指示文** は、そのまま画像生成AIに貼り付けて使えます。日本語で指示しても作れますが、英語のほうが思った絵になりやすいです。毎回、最後に下の「共通の指示文」を付けてください。これまでのお客様事例で使ってきた絵柄の一文です（会社名を入れると断られることがあるため、入れていません）。場面の絵では、さらに `Same art style.` を足すと、人物の絵柄にそろいます。
 
 **共通の指示文（毎回、最後に付ける）**
 ```
-stylized 3D animated movie style, cute characters with big expressive eyes and soft rounded shapes, not realistic, soft cinematic lighting, gentle and emotional atmosphere, consistent character design, 16:9 widescreen, no text, no letters, no watermark
+3D animated film style, cute and expressive characters with large eyes, soft rounded shapes, warm cinematic lighting, high-quality family animation movie look. 16:9. No text.
 ```
 
 ---
@@ -36,22 +36,18 @@ stylized 3D animated movie style, cute characters with big expressive eyes and s
 ## 1. 人物の設定画（最初に作る）
 
 ### C1　美咲（大人・30代前半）
-- **ねらい**：お客様事例のような、目が大きくて丸みのある3Dアニメ映画のキャラクター。リアルな人間に寄せない
-- **絵柄の参考**：お客様事例①のサムネイル（校庭のお母さん）を添付して、「この絵柄で」と指示すると近づきやすい
-- 30代前半の日本人女性。若々しく、かわいらしい雰囲気
-- 顔：大きくてうるんだ茶色の目、小さな鼻、丸みのある顔、つやのある肌
-- 髪：つやのある栗色のセミロング。毛先にゆるいカール、やわらかい前髪
-- 服：淡いピンクのカーディガンに白いブラウス、ベージュのフレアスカート。小さなパールのピアス
-- 場面によって服を変えない（最後まで同じ服で統一すると、同じ人だと分かりやすい）
+- これまでのお客様事例（v11の「大人の彼女」）でうまくいった指示文の形に合わせています
+- 30代前半の、若々しくきれいな日本人女性。子どもっぽくも、おばさんっぽくもしない
+- 髪：つやのある栗色のセミロング。毛先にゆるいカール
+- 服：白いブラウスに、ライトベージュのカーディガン、ライトブルーのストレートデニム、白いスニーカー。最後まで同じ服で統一する
 ```
-Character design sheet of Misaki, a Japanese woman in her early 30s, stylized 3D animated movie character, adult woman with realistic adult body proportions (about 7 heads tall, long legs, slim waist), slender oval face with defined cheekbones and jawline, expressive almond-shaped brown eyes that are large but not childlike, natural makeup with mascara and soft rose lips, smooth glowing skin, glossy chestnut-brown medium-length hair with soft curls at the ends and light side-swept bangs, wearing a pale pink cardigan over a white blouse and a beige flared midi skirt, small pearl earrings, elegant and feminine, gentle and slightly lonely expression. Front view, three-quarter view, side view and face close-up on a plain light background, bright soft colors.
+A young, pretty Japanese woman in her early 30s, youthful and bright, with a fresh, smooth face and no wrinkles. Glossy chestnut-brown medium-length hair with soft loose curls at the ends, light side-swept bangs, large gentle eyes, natural makeup, a soft, slightly lonely expression. Slim figure, realistic adult proportions, clearly a grown woman. Wearing a white blouse with a light beige cardigan, light blue straight-leg jeans and simple white sneakers. Full body, standing naturally with relaxed arms, holding nothing. Plain light background.
+She must look young, like a woman in her early 30s, not middle-aged and not a child.
+3D animated film style, cute and expressive characters with large eyes, soft rounded shapes, warm cinematic lighting, high-quality family animation movie look. 16:9. No text.
 ```
-- うまくいかないときに足す言葉
-  - 老けて見える → `youthful, looks late 20s`
-  - 子どもっぽく見える → `adult woman, mature face, adult body proportions, not a child, not chibi`
-  - 気に入った絵を少しだけ直したいときは、その絵を添付して「同じ髪型・服・絵柄のまま、30代前半の大人の女性にして。等身を高く、脚を長く、顔をほっそり大人っぽく」と日本語で頼む
-  - リアルすぎる → `not realistic, highly stylized cartoon proportions, simplified features`
-  - 地味すぎる → `bright pastel colors, fashionable outfit`
+- 年上に見えたら、同じチャットで続けて：`Make her look younger, like a woman in her early 30s. Smooth skin, brighter face, no wrinkles. Keep the same hair and clothes.`
+- 子どもっぽく見えたら：`realistic adult proportions, clearly a grown woman` を足す
+- 場面の絵で年上に変わってしまったら：`Do not change her into an older woman.` を足す
 
 ### C2　子どもの頃の美咲（5〜6歳）
 - 美咲と同じ栗色の髪、同じ大きな茶色の目、同じ前髪（同じ人だと分かるように）
