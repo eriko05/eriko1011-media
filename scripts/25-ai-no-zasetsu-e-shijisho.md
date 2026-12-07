@@ -7,7 +7,7 @@
 ## 0. はじめに読むこと
 
 ### 作る順番
-1. **人物の設定画を先に作る**（美咲は作成済み。残りは3枚）（下の「1. 人物の設定画」）
+1. **人物の設定画（4枚）を先に作る**（下の「1. 人物の設定画」）
 2. 気に入った設定画を保存し、以降の場面を作るときは**毎回その画像を添付して**「この人物で」と指示する
 3. 場面の絵を、番号順に作る（全部で33枚）
 
@@ -28,26 +28,35 @@
 
 **共通の指示文（毎回、最後に付ける）**
 ```
-3D animated feature film style, soft cinematic lighting, gentle and emotional atmosphere, consistent character design, 16:9 widescreen, no text, no letters, no watermark
+stylized 3D animated movie style, cute characters with big expressive eyes and soft rounded shapes, not realistic, soft cinematic lighting, gentle and emotional atmosphere, consistent character design, 16:9 widescreen, no text, no letters, no watermark
 ```
 
 ---
 
 ## 1. 人物の設定画（最初に作る）
 
-### C1　美咲（大人・30代）　**作成済み**
-- えりこさんが作った設定画を使う。場面を作るときは、毎回この設定画を添付する
-- 30代の日本人女性。前髪のある、肩にかかるくらいのゆるいウェーブの栗色ボブ
-- 茶色の目。やさしく、少しさみしそうな表情
-- 服：ベージュのざっくりしたニット、ダークグレーのパンツ、茶色のローファー
+### C1　美咲（大人・30代前半）
+- **ねらい**：お客様事例のような、目が大きくて丸みのある3Dアニメ映画のキャラクター。リアルな人間に寄せない
+- **絵柄の参考**：お客様事例①のサムネイル（校庭のお母さん）を添付して、「この絵柄で」と指示すると近づきやすい
+- 30代前半の日本人女性。若々しく、かわいらしい雰囲気
+- 顔：大きくてうるんだ茶色の目、小さな鼻、丸みのある顔、つやのある肌
+- 髪：つやのある栗色のセミロング。毛先にゆるいカール、やわらかい前髪
+- 服：淡いピンクのカーディガンに白いブラウス、ベージュのフレアスカート。小さなパールのピアス
 - 場面によって服を変えない（最後まで同じ服で統一すると、同じ人だと分かりやすい）
+```
+Character design sheet of Misaki, a young and cute Japanese woman in her early 30s, stylized 3D animated movie character with exaggerated proportions, slightly large head, big shiny expressive brown eyes, small nose, soft rounded face, smooth glowing skin, glossy chestnut-brown medium-length hair with soft curls at the ends and light bangs, wearing a pale pink cardigan over a white blouse and a beige flared skirt, small pearl earrings, gentle and slightly lonely expression. Front view, three-quarter view, side view and face close-up on a plain light background, bright soft colors.
+```
+- うまくいかないときに足す言葉
+  - 老けて見える → `youthful, cute, looks late 20s`
+  - リアルすぎる → `not realistic, highly stylized cartoon proportions, simplified features`
+  - 地味すぎる → `bright pastel colors, fashionable outfit`
 
 ### C2　子どもの頃の美咲（5〜6歳）
-- 美咲と同じ栗色の髪、同じ茶色の目、同じ前髪（同じ人だと分かるように）
-- 髪型：肩までのゆるいウェーブのボブに、前髪
+- 美咲と同じ栗色の髪、同じ大きな茶色の目、同じ前髪（同じ人だと分かるように）
+- 髪型：肩までのボブに、前髪
 - 服：黄色いワンピース（子どもの頃の場面は、すべてこの服で統一）
 ```
-Character design sheet of young Misaki, a 5-year-old Japanese girl, the childhood version of the woman in the attached image, same chestnut-brown wavy hair, same brown eyes and same bangs, shoulder-length wavy bob with bangs, wearing a simple yellow dress. Front view, side view and three-quarter view on a plain light background.
+Character design sheet of young Misaki, a 5-year-old Japanese girl, the childhood version of the woman in the attached image, same glossy chestnut-brown hair, same big brown eyes and same bangs, shoulder-length bob with bangs, very cute stylized 3D animated movie character, wearing a simple yellow dress. Front view, side view and three-quarter view on a plain light background.
 ```
 
 ### C3　お父さん
@@ -292,9 +301,9 @@ Bright morning, Misaki (attached character) walking forward along a tree-lined s
 
 | 種類 | 番号 | 枚数 |
 |---|---|---|
-| 人物の設定画 | C1（作成済み）、C2〜C4 | 残り3枚 |
+| 人物の設定画 | C1〜C4 | 4枚 |
 | 場面の絵 | 01〜33 | 33枚 |
-| **これから作る枚数** | | **36枚** |
+| **合計** | | **37枚** |
 
 ## 4. 編集のときのメモ
 
