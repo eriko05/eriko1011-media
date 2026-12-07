@@ -44,10 +44,12 @@ stylized 3D animated movie style, cute characters with big expressive eyes and s
 - 服：淡いピンクのカーディガンに白いブラウス、ベージュのフレアスカート。小さなパールのピアス
 - 場面によって服を変えない（最後まで同じ服で統一すると、同じ人だと分かりやすい）
 ```
-Character design sheet of Misaki, a young and cute Japanese woman in her early 30s, stylized 3D animated movie character with exaggerated proportions, slightly large head, big shiny expressive brown eyes, small nose, soft rounded face, smooth glowing skin, glossy chestnut-brown medium-length hair with soft curls at the ends and light bangs, wearing a pale pink cardigan over a white blouse and a beige flared skirt, small pearl earrings, gentle and slightly lonely expression. Front view, three-quarter view, side view and face close-up on a plain light background, bright soft colors.
+Character design sheet of Misaki, a Japanese woman in her early 30s, stylized 3D animated movie character, adult woman with realistic adult body proportions (about 7 heads tall, long legs, slim waist), slender oval face with defined cheekbones and jawline, expressive almond-shaped brown eyes that are large but not childlike, natural makeup with mascara and soft rose lips, smooth glowing skin, glossy chestnut-brown medium-length hair with soft curls at the ends and light side-swept bangs, wearing a pale pink cardigan over a white blouse and a beige flared midi skirt, small pearl earrings, elegant and feminine, gentle and slightly lonely expression. Front view, three-quarter view, side view and face close-up on a plain light background, bright soft colors.
 ```
 - うまくいかないときに足す言葉
-  - 老けて見える → `youthful, cute, looks late 20s`
+  - 老けて見える → `youthful, looks late 20s`
+  - 子どもっぽく見える → `adult woman, mature face, adult body proportions, not a child, not chibi`
+  - 気に入った絵を少しだけ直したいときは、その絵を添付して「同じ髪型・服・絵柄のまま、30代前半の大人の女性にして。等身を高く、脚を長く、顔をほっそり大人っぽく」と日本語で頼む
   - リアルすぎる → `not realistic, highly stylized cartoon proportions, simplified features`
   - 地味すぎる → `bright pastel colors, fashionable outfit`
 
